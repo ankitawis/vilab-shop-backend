@@ -1,0 +1,844 @@
+/* Shoot Educator Panel CSS */
+
+.modal_new_search_box {
+    padding: 10px 15px;
+    width: 100% !important;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.modal_new_search_box:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+.modal_new_educator_list {
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px 15px;
+    background: #fdfdfd;
+}
+
+.modal_new_educator_item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.modal_new_educator_item:last-child {
+    border-bottom: none;
+}
+
+.modal_new_educator_item label {
+    font-weight: 500;
+    color: #34495e;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.modal_new_educator_item input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.assign-students-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3) !important;
+}
+
+.assign-students-btn:hover {
+    background: linear-gradient(135deg, #2980b9, #1f6391) !important;
+    box-shadow: 0 4px 14px rgba(52, 152, 219, 0.4) !important;
+    color: white !important;
+}
+
+.invalid-feedback {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: none;
+    font-weight: 500;
+}
+
+/* Tabs and dynamic components */
+.educator-tab-container {
+    margin-top: 10px;
+}
+
+.educator-tab-buttons {
+    display: flex;
+    border-bottom: 2px solid #ddd;
+}
+
+.educator-tab-btn {
+    padding: 10px 8px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    margin-right: 5px;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.educator-tab-btn.active {
+    color: #007bff;
+}
+
+.educator-tab-content {
+    display: none;
+    border-top: none;
+}
+
+.educator-tab-content.active {
+    display: block;
+}
+
+.modal_new_educator_item {
+    margin-bottom: 10px;
+}
+
+.student-tab-container {
+    margin-top: 10px;
+}
+
+.student-tab-buttons {
+    display: flex;
+    border-bottom: 2px solid #ddd;
+}
+
+.student-tab-btn {
+    padding: 10px 8px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    margin-right: 5px;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.student-tab-btn.active {
+    color: #007bff;
+}
+
+.student-tab-content {
+    display: none;
+}
+
+.student-tab-content.active {
+    display: block;
+}
+
+/* Custom Action Button Theme Styling */
+button#admin_new_modal_open.btn-shoot-educator {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    border: none !important;
+    color: #ffffff !important;
+    padding: 7px 16px !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2) !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    letter-spacing: 0.3px;
+    height: auto !important;
+    width: auto !important;
+}
+button#admin_new_modal_open.btn-shoot-educator:hover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3) !important;
+    color: #ffffff !important;
+}
+button#assign_student_educator.btn-create-batch {
+    background: #ffffff !important;
+    border: 2px solid #8b5cf6 !important;
+    color: #8b5cf6 !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    letter-spacing: 0.3px;
+    height: auto !important;
+    width: auto !important;
+    box-shadow: none !important;
+}
+button#assign_student_educator.btn-create-batch:hover {
+    background: #8b5cf6 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2) !important;
+}
+
+.admin_new_modal_overlay {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 20px 10px !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 99999 !important;
+}
+
+.admin_new_modal_overlay .admin_new_modal_content {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    border: none !important;
+    width: 90% !important;
+    max-height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.admin_new_modal_overlay .admin_new_modal_content .card-body {
+    flex: 1 !important;
+    overflow-y: auto !important;
+}
+
+#admin_new_modal .admin_new_modal_content {
+    max-width: 650px !important;
+}
+
+#admin_new_modal2 .admin_new_modal_content {
+    max-width: 1100px !important;
+    max-height: 92vh !important;
+}
+
+.admin_new_modal_overlay .form-control {
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    border-radius: 8px !important;
+    height: auto !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #1e293b !important;
+}
+
+.admin_new_modal_overlay .form-control:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Custom Input Group Overrides */
+.admin_new_modal_overlay .input-group .form-control {
+    border-left: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    box-shadow: none !important;
+}
+.admin_new_modal_overlay .input-group .input-group-text {
+    border: 1px solid #e2e8f0 !important;
+    border-right: 0 !important;
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
+    background-color: #ffffff !important;
+    padding: 0 12px !important;
+}
+.admin_new_modal_overlay .input-group:focus-within .input-group-text {
+    border-color: #6366f1 !important;
+}
+.admin_new_modal_overlay .input-group:focus-within .form-control {
+    border-color: #6366f1 !important;
+}
+
+/* Premium Thin Scrollbar */
+.admin_new_modal_overlay .modal_new_educator_list {
+    /* max-height: 280px !important; */
+    height: 220px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+}
+.admin_new_modal_overlay .modal_new_educator_list::-webkit-scrollbar {
+    width: 6px;
+}
+.admin_new_modal_overlay .modal_new_educator_list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.admin_new_modal_overlay .modal_new_educator_list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+.admin_new_modal_overlay .modal_new_educator_list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Modal List Item and Radio/Checkbox Overrides */
+.admin_new_modal_overlay .modal_new_educator_item {
+    padding: 8px !important;
+    margin-bottom: 4px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex;
+    align-items: center !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+.admin_new_modal_overlay .modal_new_educator_item.d-none {
+    display: none !important;
+}
+.admin_new_modal_overlay .modal_new_student_item {
+    display: flex;
+    align-items: center;
+}
+.admin_new_modal_overlay .modal_new_student_item.d-none {
+    display: none !important;
+}
+.admin_new_modal_overlay .modal_new_educator_item:hover {
+    background-color: #f8f7ff !important;
+}
+
+/* Premium Educator Card Item */
+.admin_new_modal_overlay .shoot_edu_item {
+    gap: 10px;
+    padding: 10px 8px !important;
+    border-radius: 8px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    cursor: pointer;
+}
+.admin_new_modal_overlay .shoot_edu_item:hover {
+    background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(139,92,246,0.04)) !important;
+}
+.admin_new_modal_overlay .shoot_edu_checkbox {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+    cursor: pointer !important;
+    accent-color: #6366f1 !important;
+    margin: 0 !important;
+}
+.admin_new_modal_overlay .shoot_edu_label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+.admin_new_modal_overlay .shoot_edu_avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+.admin_new_modal_overlay .shoot_edu_info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+.admin_new_modal_overlay .shoot_edu_name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+.admin_new_modal_overlay .shoot_edu_meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    flex-wrap: wrap;
+}
+.admin_new_modal_overlay .shoot_edu_email,
+.admin_new_modal_overlay .shoot_edu_dept {
+    font-size: 0.75rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.admin_new_modal_overlay .shoot_edu_dept {
+    color: #7c3aed;
+}
+.admin_new_modal_overlay .shoot_edu_badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.admin_new_modal_overlay .shoot_edu_badge.available {
+    background: rgba(16,185,129,0.1);
+    color: #059669;
+}
+.admin_new_modal_overlay .shoot_edu_badge.shooted {
+    background: rgba(99,102,241,0.1);
+    color: #4f46e5;
+}
+
+.admin_new_modal_overlay .modal_new_educator_item input[type="checkbox"],
+.admin_new_modal_overlay .modal_new_educator_item input[type="radio"] {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    accent-color: #6366f1 !important;
+}
+
+/* Tab Buttons Redesign */
+.admin_new_modal_overlay .educator-tab-buttons,
+.admin_new_modal_overlay .student-tab-buttons {
+    display: flex !important;
+    gap: 4px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 4px !important;
+}
+
+.admin_new_modal_overlay .educator-tab-btn,
+.admin_new_modal_overlay .student-tab-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #64748b !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    outline: none !important;
+}
+
+.admin_new_modal_overlay .educator-tab-btn.active,
+.admin_new_modal_overlay .student-tab-btn.active {
+    background: rgba(99, 102, 241, 0.08) !important;
+    color: #4f46e5 !important;
+}
+
+.admin_new_modal_overlay .educator-tab-btn:hover,
+.admin_new_modal_overlay .student-tab-btn:hover {
+    color: #4f46e5 !important;
+}
+
+/* Select2 Premium Theme Styling Overrides */
+.admin_new_modal_overlay .select2-container--default .select2-selection--multiple {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    min-height: 42px !important;
+    height: auto !important; /* Allow dynamic growth */
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.2s ease !important;
+    display: block !important;
+}
+
+.admin_new_modal_overlay .select2-container--default .select2-selection__rendered {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.admin_new_modal_overlay .select2-container .select2-search--inline {
+    flex-grow: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+.admin_new_modal_overlay .select2-container .select2-search--inline .select2-search__field {
+    margin: 0 !important;
+    height: 30px !important;
+    font-family: inherit !important;
+}
+
+.admin_new_modal_overlay .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+.admin_new_modal_overlay .select2-container--default .select2-selection__choice {
+    background-color: rgba(99, 102, 241, 0.08) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+    color: #4f46e5 !important;
+    border-radius: 6px !important;
+    padding: 2px 8px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.admin_new_modal_overlay .select2-container--default .select2-selection__choice__remove {
+    float: none !important;
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #4f46e5 !important;
+    margin-left: 6px !important;
+    margin-right: 0 !important;
+    border-left: 1px solid rgba(99, 102, 241, 0.2) !important;
+    border-right: none !important;
+    padding-left: 6px !important;
+    padding-right: 0 !important;
+    background: transparent !important;
+}
+
+.admin_new_modal_overlay .select2-container--default .select2-selection__choice__remove:hover {
+    background-color: rgba(99, 102, 241, 0.2) !important;
+    color: #4f46e5 !important;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+.select2-dropdown {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    z-index: 99999 !important;
+}
+
+.select2-results__option {
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+/* ========================================================
+   Schedule Session Modal & Flatpickr Calendar Styling
+   ======================================================== */
+.schedule-calendar-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 14px 12px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* Inline Flatpickr Calendar Overrides */
+.schedule-calendar-box .flatpickr-calendar.inline,
+.flatpickr-calendar.inline {
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.schedule-calendar-box .flatpickr-innerContainer,
+.flatpickr-innerContainer {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    justify-content: center !important;
+}
+.schedule-calendar-box .flatpickr-rwd,
+.flatpickr-rwd {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+}
+.schedule-calendar-box .flatpickr-months,
+.flatpickr-months {
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 2px 4px 16px !important;
+    position: relative !important;
+}
+.schedule-calendar-box .flatpickr-months .flatpickr-month,
+.flatpickr-months .flatpickr-month {
+    background: transparent !important;
+    color: #0f172a !important;
+    fill: #0f172a !important;
+    height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.schedule-calendar-box .flatpickr-current-month,
+.flatpickr-current-month {
+    padding: 0 !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    position: static !important;
+    width: auto !important;
+    height: 100% !important;
+}
+.schedule-calendar-box .flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    color: #0f172a !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+}
+.schedule-calendar-box .flatpickr-current-month input.cur-year,
+.flatpickr-current-month input.cur-year {
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+}
+.schedule-calendar-box .flatpickr-months .flatpickr-prev-month,
+.schedule-calendar-box .flatpickr-months .flatpickr-next-month,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    position: static !important;
+    width: 32px !important;
+    height: 32px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+.schedule-calendar-box .flatpickr-months .flatpickr-prev-month:hover,
+.schedule-calendar-box .flatpickr-months .flatpickr-next-month:hover,
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+    border-color: #c7d2fe !important;
+    transform: translateY(-1px);
+}
+
+/* 7-column Weekday Headers with Breathing Room */
+.schedule-calendar-box .flatpickr-weekdays,
+.flatpickr-weekdays {
+    background: transparent !important;
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 6px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    height: auto !important;
+}
+.schedule-calendar-box .flatpickr-weekdaycontainer,
+.flatpickr-weekdaycontainer {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+.schedule-calendar-box span.flatpickr-weekday,
+span.flatpickr-weekday {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    color: #94a3b8 !important;
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.75px !important;
+    height: 24px !important;
+    line-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 7-column Days Container - Spacious 1:1 Alignment */
+.schedule-calendar-box .flatpickr-days,
+.flatpickr-days {
+    width: 100% !important;
+    display: block !important;
+}
+.schedule-calendar-box .dayContainer,
+.dayContainer {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    row-gap: 8px !important;
+    column-gap: 4px !important;
+    justify-items: center !important;
+    align-items: center !important;
+}
+.schedule-calendar-box .flatpickr-day,
+.flatpickr-day {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 33px !important;
+    height: 33px !important;
+    max-width: 33px !important;
+    max-height: 33px !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    color: #1e293b !important;
+    border: none !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    line-height: 33px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.schedule-calendar-box .flatpickr-day.prevMonthDay,
+.schedule-calendar-box .flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #cbd5e1 !important;
+}
+.schedule-calendar-box .flatpickr-day:hover,
+.flatpickr-day:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    transform: scale(1.06);
+}
+.schedule-calendar-box .flatpickr-day.today,
+.flatpickr-day.today {
+    border: 1.5px solid #6366f1 !important;
+    color: #4f46e5 !important;
+    background: #eef2ff !important;
+    font-weight: 700 !important;
+}
+.schedule-calendar-box .flatpickr-day.today.selected,
+.flatpickr-day.today.selected {
+    border: none !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+}
+.schedule-calendar-box .flatpickr-day.selected,
+.schedule-calendar-box .flatpickr-day.selected:hover,
+.schedule-calendar-box .flatpickr-day.selected:focus,
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.38) !important;
+    border-radius: 50% !important;
+    transform: translateY(-1px) scale(1.04);
+}
+.schedule-calendar-box .flatpickr-day.has-event::after,
+.flatpickr-day.has-event::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 3px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 3.5px !important;
+    height: 3.5px !important;
+    border-radius: 50% !important;
+    background: #fbbf24 !important;
+}
+.schedule-calendar-box .flatpickr-day.selected.has-event::after,
+.flatpickr-day.selected.has-event::after {
+    background: #ffffff !important;
+}
+
+/* Schedule Inputs & Detail Card */
+.schedule-input-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 6px 12px;
+    transition: all 0.2s ease;
+}
+.schedule-input-pill:focus-within {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.course-detail-hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: #ffffff;
+}
+
+.course-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.82rem;
+}
+.course-meta-row:last-child {
+    border-bottom: none;
+}
+
+/* Custom scrollbar for selected dates box */
+.selected-dates-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.selected-dates-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+.selected-dates-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+.selected-dates-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+

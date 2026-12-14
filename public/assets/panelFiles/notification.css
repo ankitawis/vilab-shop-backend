@@ -1,0 +1,346 @@
+/* ── Card-body padding override (theme sets 5rem which is too wide) ── */
+.main-card.card:has(.premium-card-header) .card-body {
+    padding: 1.75rem 2rem !important;
+}
+
+/* ── Count badge ─────────────────────────────────────── */
+.notif-count-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.notif-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    color: #7c3aed;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+}
+
+.notif-count-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7c3aed;
+    animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ── Notification card ───────────────────────────────── */
+.notif-card {
+    background: #fff;
+    border: 1px solid #ede9fe;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    animation: slideUp 0.35s ease both;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.notif-card.notif-private {
+    cursor: pointer;
+}
+
+.notif-card.notif-other {
+    cursor: default;
+}
+
+.notif-card.notif-private:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(124,58,237,0.1), 0 4px 10px rgba(0,0,0,0.04);
+    border-color: #c4b5fd;
+}
+
+.notif-card.notif-other:hover {
+    border-color: #d1fae5;
+}
+
+/* Accent bar */
+.notif-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+    transition: width 0.25s ease;
+}
+
+.notif-card.notif-private::after { background: linear-gradient(180deg, #7c3aed, #a78bfa); }
+.notif-card.notif-other::after   { background: linear-gradient(180deg, #059669, #34d399); }
+
+.notif-card:hover::after { width: 6px; }
+
+/* ── Card icon ───────────────────────────────────────── */
+.notif-card-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.3s ease;
+}
+
+.notif-private .notif-card-icon {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.notif-other .notif-card-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.notif-card:hover .notif-card-icon {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+/* ── Card content ────────────────────────────────────── */
+.notif-card-content { flex: 1; min-width: 0; }
+
+.notif-card-title {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin: 0 0 0.3rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.notif-card-desc {
+    font-size: 0.88rem;
+    color: #6b7280;
+    margin: 0 0 0.75rem;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.notif-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.notif-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.notif-meta-chip i { font-size: 0.72rem; }
+
+/* ── Card actions ────────────────────────────────────── */
+.notif-card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.notif-btn-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #7c3aed !important;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 9px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.notif-btn-view:hover {
+    background: #7c3aed;
+    color: #fff !important;
+    border-color: #7c3aed;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.notif-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 0.82rem;
+    color: #ef4444 !important;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.notif-btn-delete:hover {
+    background: #ef4444;
+    color: #fff !important;
+    border-color: #ef4444;
+    transform: scale(1.1);
+}
+
+/* ── Empty state ─────────────────────────────────────── */
+.notif-empty {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    border: 2px dashed #ddd6fe;
+    margin: 1rem 0;
+    animation: slideUp 0.4s ease;
+}
+
+.notif-empty-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 24px rgba(124,58,237,0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+.notif-empty-icon-wrap i {
+    font-size: 2rem;
+    color: #7c3aed;
+}
+
+.notif-empty-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.notif-empty-text {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ── Custom Pagination (Bootstrap 4 markup) ──────────── */
+.notif-pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f3f0ff;
+}
+
+/* Reset Bootstrap list styling */
+.notif-pagination-wrapper .pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* Every page item */
+.notif-pagination-wrapper .page-item .page-link,
+.notif-pagination-wrapper .page-item span.page-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    border-radius: 10px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    border: 1px solid #e5e7eb !important;
+    background: #fff !important;
+    color: #374151 !important;
+    text-decoration: none !important;
+    transition: all 0.22s ease !important;
+    line-height: 1 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+    cursor: pointer !important;
+}
+
+/* Active page */
+.notif-pagination-wrapper .page-item.active .page-link,
+.notif-pagination-wrapper .page-item.active span.page-link {
+    background: #7c3aed !important;
+    color: #fff !important;
+    border-color: #a78bfa !important;
+    box-shadow: 0 4px 14px rgba(167,139,250,0.45) !important;
+    cursor: default !important;
+}
+
+/* Disabled items (prev on page 1, next on last page, ellipsis) */
+.notif-pagination-wrapper .page-item.disabled .page-link,
+.notif-pagination-wrapper .page-item.disabled span.page-link {
+    background: #f9fafb !important;
+    color: #d1d5db !important;
+    border-color: #f3f4f6 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Hover on normal page links */
+.notif-pagination-wrapper .page-item:not(.active):not(.disabled) .page-link:hover {
+    background: #f5f3ff !important;
+    border-color: #ddd6fe !important;
+    color: #7c3aed !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.15) !important;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 640px) {
+    .premium-card-header { flex-direction: column; align-items: flex-start; }
+    .card-body { padding: 1rem !important; }
+    .notif-card { flex-direction: column; }
+    .notif-card-actions { flex-direction: row; align-items: center; margin-left: 0; margin-top: 0.5rem; }
+    .premium-nav-tabs { flex-wrap: wrap; }
+}

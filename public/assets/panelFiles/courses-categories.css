@@ -1,0 +1,1500 @@
+/* ==========================================================================
+   Course Categories Stylesheet
+   Path: public/assets/panelFiles/courses-categories.css
+   ========================================================================== */
+
+/* ── Category Image / Avatar Thumbnail ── */
+.category-combo-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.category-thumb-wrapper {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-thumb-wrapper:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.category-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.category-thumb-fallback {
+    color: #6366f1;
+    font-size: 1.15rem;
+}
+
+/* ── Category Info Cell ── */
+.category-info-cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.category-title-text {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    transition: color 0.15s ease;
+}
+
+.category-title-text:hover {
+    color: #4f46e5;
+}
+
+.category-sku-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    width: fit-content;
+    font-family: monospace;
+}
+
+.category-sku-badge i {
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+/* ── Category & Sub-Category Order Input ── */
+.category-order-input,
+.subcategory-order-input {
+    width: 72px;
+    height: 32px;
+    text-align: center;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.category-order-input:focus,
+.subcategory-order-input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    outline: none;
+}
+
+/* ── Trending Toggle Switch ── */
+.trending-toggle-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toggle-container {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.toggle-container input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+input:checked+.toggle-slider {
+    background-color: #f59e0b;
+    /* Amber fire color for trending */
+}
+
+input:checked+.toggle-slider:before {
+    transform: translateX(20px);
+}
+
+.trending-pill-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* ── Form Card Container ── */
+.form-card-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.form-group-label {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group-label .label_astrisk {
+    color: #ef4444;
+    margin-left: 2px;
+}
+
+/* ── Custom File Uploader Box ── */
+.category-image-uploader-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.category-image-uploader-box:hover {
+    border-color: #6366f1;
+    background: #f5f3ff;
+}
+
+.category-preview-image-box {
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    overflow: hidden;
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.category-preview-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── CKEditor Container Visibility & Sizing ── */
+.ck-reset.ck-editor.ck-rounded-corners,
+.editor-wrapper .ck-reset.ck-editor.ck-rounded-corners {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+}
+
+.ck-editor__editable_inline {
+    min-height: 200px !important;
+}
+
+/* ── Action Buttons Styling ── */
+.btn-submit-action,
+.btn-save-action {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 10px 24px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25) !important;
+    cursor: pointer !important;
+}
+
+.btn-submit-action:hover,
+.btn-save-action:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35) !important;
+}
+
+.btn-cancel-action {
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 9px 20px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+}
+
+.btn-cancel-action:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #1e293b !important;
+    text-decoration: none !important;
+}
+
+/* ── Form Validation Feedback ── */
+.form-card-container .form-control.is-invalid {
+    border-color: #ef4444 !important;
+    background-image: none !important;
+    box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+.form-card-container .invalid-feedback,
+.form-card-container .client-error-feedback {
+    color: #ef4444;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 5px;
+    display: block;
+}
+
+.is-invalid-editor .ck.ck-editor__main > .ck-editor__editable,
+.is-invalid-editor .ck-editor__editable {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+.is-invalid-editor .ck.ck-editor__top .ck-toolbar {
+    border-color: #ef4444 !important;
+}
+
+/* ── Sub-Category Combo & Badges (Shared) ── */
+.subcategory-combo-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subcategory-icon-box {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 9px;
+    background: #eef2ff;
+    border: 1px solid #e0e7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subcategory-combo-cell:hover .subcategory-icon-box {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+}
+
+.subcategory-info-cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.subcategory-title-text {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.subcategory-sku-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    width: fit-content;
+    font-family: monospace;
+}
+
+.subcategory-sku-badge i {
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.parent-category-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.parent-category-badge i {
+    color: #6366f1;
+    font-size: 0.75rem;
+}
+
+.parent-category-badge:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4338ca;
+}
+
+.subcategory-status-badge {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.subcategory-status-toggle-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: all 0.15s ease;
+}
+
+/* ── Select2 Custom Override ── */
+.select2-container--default .select2-selection--single {
+    height: 42px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 6px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    background-color: #ffffff !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #1e293b !important;
+    font-size: 0.9rem !important;
+    padding-left: 0 !important;
+    line-height: 28px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px !important;
+    right: 10px !important;
+}
+
+.select2-container--default .select2-selection--single:focus,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+    outline: none !important;
+}
+
+.select2-dropdown {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+    overflow: hidden !important;
+    z-index: 9999 !important;
+}
+
+.select2-container--default .select2-search--dropdown {
+    padding: 8px !important;
+    background: #f8fafc !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 0.85rem !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+.select2-container--default .select2-results__option--selected {
+    background-color: #eef2ff !important;
+    color: #4338ca !important;
+    font-weight: 600 !important;
+}
+
+.select2-container--default.is-invalid .select2-selection--single,
+.form-control.is-invalid + .select2-container--default .select2-selection--single {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+/* ── Course CTA Section Custom Styles ── */
+.cta-details-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 440px;
+    font-size: 0.85rem;
+}
+
+.cta-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #bae6fd;
+    width: fit-content;
+}
+
+.cta-title-preview {
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.35;
+}
+
+.cta-highlight-word {
+    color: #6366f1;
+    font-weight: 700;
+    background: #eef2ff;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.cta-desc-snippet {
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    margin-bottom: 2px;
+}
+
+.cta-thumb-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cta-thumb-img {
+    height: 38px;
+    max-width: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease;
+}
+
+.cta-thumb-img:hover {
+    transform: scale(1.15);
+}
+
+.cta-list-bullets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.cta-bullet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.cta-bullet-pill i {
+    color: #10b981;
+    font-size: 0.7rem;
+}
+
+.cta-buttons-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.cta-btn-tag-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.cta-btn-tag-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+/* Dynamic List Options row in Add/Edit Form */
+.cta-option-item-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-option-item-row:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.btn-remove-option {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #ef4444;
+    border: 1px solid #fecaca;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-remove-option:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.btn-add-option-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    color: #4f46e5;
+    border: 1px dashed #6366f1;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-add-option-pill:hover {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+/* ── Razorpay Transactions Custom Design ── */
+.rzp-payment-id-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rzp-payment-id-badge {
+    font-family: monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    padding: 2px 7px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+}
+
+.rzp-order-id-sub {
+    font-family: monospace;
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.rzp-amount-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rzp-amount-main {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.rzp-fee-tax-sub {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.rzp-customer-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.85rem;
+}
+
+.rzp-customer-email {
+    font-weight: 600;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    word-break: break-all;
+}
+
+.rzp-customer-email i {
+    color: #6366f1;
+    font-size: 0.78rem;
+}
+
+.rzp-customer-contact {
+    color: #64748b;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rzp-customer-contact i {
+    color: #10b981;
+    font-size: 0.75rem;
+}
+
+.rzp-method-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    text-transform: capitalize;
+}
+
+.rzp-method-pill.method-upi {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.rzp-method-pill.method-card {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.rzp-method-pill.method-netbanking {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+    color: #7e22ce;
+}
+
+.rzp-method-pill.method-wallet {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+
+.btn-capture-payment {
+    background: #10b981;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-capture-payment:hover {
+    background: #059669;
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Course Discount Coupons Styles
+   ========================================================================== */
+
+/* ── Table Badges ── */
+.coupon-code-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+    color: #4338ca;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px dashed #6366f1;
+    letter-spacing: 0.4px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coupon-code-badge:hover {
+    background: #eef2ff;
+    border-color: #4338ca;
+    color: #312e81;
+}
+
+.coupon-code-badge.copy-coupon-trigger {
+    cursor: pointer;
+    user-select: all;
+}
+
+.coupon-code-badge.copy-coupon-trigger:hover {
+    background: #e0e7ff;
+    border-color: #4338ca;
+    color: #312e81;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(99, 102, 241, 0.2);
+}
+
+.coupon-code-badge.copy-coupon-trigger:hover .copy-status-icon {
+    opacity: 1 !important;
+    color: #4338ca;
+    transform: scale(1.15);
+}
+
+.coupon-code-badge.copied-success {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+}
+
+.coupon-code-badge.copied-success .copy-status-icon {
+    color: #059669 !important;
+    opacity: 1 !important;
+}
+
+.coupon-discount-amt {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.92rem;
+}
+
+.coupon-discount-pct {
+    display: inline-flex;
+    align-items: center;
+    background: #ecfdf5;
+    color: #059669;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid #a7f3d0;
+}
+
+.coupon-expired-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 0.8rem;
+    background: #fef2f2;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #fecaca;
+}
+
+.coupon-valid-badge {
+    color: #475569;
+    font-weight: 500;
+    font-size: 0.84rem;
+}
+
+/* ── Form Cards & Sections ── */
+.coupon-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+.coupon-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.coupon-section-title i {
+    color: #6366f1;
+    font-size: 1.05rem;
+}
+
+.coupon-section-desc {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* ── Live Voucher Ticket Preview ── */
+.coupon-preview-ticket {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-radius: 16px;
+    color: #ffffff;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    overflow: hidden;
+}
+
+.coupon-preview-ticket::before,
+.coupon-preview-ticket::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #f8fafc;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.coupon-preview-ticket::before {
+    left: -12px;
+}
+
+.coupon-preview-ticket::after {
+    right: -12px;
+}
+
+.coupon-preview-dashed {
+    border-top: 2px dashed rgba(255, 255, 255, 0.35);
+    margin: 16px 0;
+}
+
+.coupon-preview-code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    display: inline-block;
+    border: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+/* ── Form Inputs & Icons ── */
+.input-icon-group {
+    position: relative;
+}
+
+.input-icon-group .input-icon-left {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.95rem;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.input-icon-group .form-control {
+    padding-left: 42px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+}
+
+.input-icon-group .form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Select2 Custom Multi-select Styling ── */
+.select2-container {
+    width: 100% !important;
+}
+
+.select2-container--default .select2-selection--multiple {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    min-height: 44px !important;
+    padding: 4px 8px !important;
+    background: #ffffff !important;
+    transition: all 0.2s ease !important;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: #eef2ff !important;
+    border: 1px solid #c7d2fe !important;
+    color: #4338ca !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    padding: 3px 8px 3px 22px !important;
+    font-size: 0.82rem !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #6366f1 !important;
+    margin-right: 4px !important;
+    font-weight: bold !important;
+}
+
+/* ── Action Buttons & Pills ── */
+.btn-generate-code {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    padding: 6px 12px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.btn-generate-code:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.quick-select-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    color: #4f46e5;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.quick-select-pill:hover {
+    background: #eef2ff;
+    border-color: #818cf8;
+}
+
+/* ── Select2 Custom Dropdown Search Bar ── */
+.select2-dropdown {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    z-index: 9999 !important;
+}
+
+.select2-custom-search-header {
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.select2-custom-search-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.select2-custom-search-icon {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.select2-custom-search-input {
+    width: 100%;
+    height: 38px;
+    padding: 8px 34px 8px 34px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.select2-custom-search-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.select2-custom-search-inner:focus-within .select2-custom-search-icon {
+    color: #6366f1;
+}
+
+.select2-custom-search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.15s ease;
+    padding: 0;
+}
+
+.select2-custom-search-clear:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.select2-container--default .select2-results__option {
+    padding: 9px 14px;
+    font-size: 0.875rem;
+    color: #334155;
+    position: relative;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: #eef2ff !important;
+    color: #4338ca !important;
+    font-weight: 600;
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"]::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome";
+    font-weight: 900;
+    float: right;
+    color: #6366f1;
+    font-size: 0.85rem;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected="true"]::after {
+    color: #ffffff !important;
+}
+
+.select2-results__custom-empty {
+    padding: 18px 12px;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Course Days & Live Schedules Styles
+   ========================================================================== */
+
+.day-scheduler-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: all 0.2s ease;
+}
+
+.day-scheduler-card.active {
+    border-color: #3b82f6;
+    background: #f8faff;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+}
+
+.day-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.day-checkbox-input {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.day-inputs-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.day-scheduler-card.active .day-inputs-wrapper {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .day-inputs-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+.session-day-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.session-timing-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.session-timing-text {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   Coupon Details & Redemptions Page Styles
+   ========================================================================== */
+
+.coupon-detail-header-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    border-radius: 16px;
+    color: #ffffff;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3), 0 8px 10px -6px rgba(15, 23, 42, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.coupon-detail-header-card::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(124, 58, 237, 0) 70%);
+    pointer-events: none;
+}
+
+.coupon-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.coupon-badge-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.coupon-overview-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    height: 100%;
+}
+
+.coupon-overview-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #f1f5f9;
+    font-size: 0.88rem;
+}
+
+.spec-item:last-child {
+    border-bottom: none;
+}
+
+.spec-label {
+    color: #64748b;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spec-value {
+    color: #1e293b;
+    font-weight: 600;
+    text-align: right;
+}
+
+.target-course-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+.target-course-item:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.target-course-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #ede9fe;
+}
+
+.target-course-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.learner-avatar-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #eef2ff;
+    flex-shrink: 0;
+    border: 1px solid #e0e7ff;
+}
+
+.learner-initials {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+.copy-pill-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 6px;
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+}
+
+.copy-pill-btn:hover {
+    opacity: 1;
+}
+
+.coupon-valid-chip {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.coupon-expired-chip {
+    background: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+
+

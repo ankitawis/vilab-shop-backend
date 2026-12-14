@@ -1,0 +1,161 @@
+/* ==========================================================================
+   EDUCATOR REVENUE DETAILS & EARNING CUSTOM OVERRIDES
+   ========================================================================== */
+
+/* Styling override for nth-child to support 4 grid columns */
+.earning_dashboard_earning_card:nth-child(3)::before {
+    background: linear-gradient(to bottom, #10b981, #059669) !important;
+}
+.earning_dashboard_earning_card:nth-child(3) .earning_dashboard_card_icon {
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: #10b981 !important;
+    animation: earning_dashboard_float 3s ease-in-out 1s infinite !important;
+}
+.earning_dashboard_earning_card:nth-child(4)::before {
+    background: linear-gradient(to bottom, #3a0ca3, #4cc9f0) !important;
+}
+.earning_dashboard_earning_card:nth-child(4) .earning_dashboard_card_icon {
+    background: rgba(58, 12, 163, 0.12) !important;
+    color: var(--earning_dashboard_accent2) !important;
+    animation: earning_dashboard_float 3s ease-in-out 1.5s infinite !important;
+}
+@media (min-width: 901px) {
+    .earning_dashboard_earnings_grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+.earning_dashboard_container {
+    padding: 0 !important;
+    margin-bottom: 24px;
+}
+.earning_dashboard_earnings_grid {
+    margin: 0 !important;
+}
+
+/* ── Modal Design Fixes & Custom Scrollable Constraints ── */
+.e_contract_list_modal_content,
+.e_contract_list_modal_content form {
+    max-height: 92vh !important;
+}
+
+/* Earning Method Grid UI */
+.earning-method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+}
+.earning-method-card {
+    position: relative;
+    cursor: pointer;
+    margin: 0 !important;
+}
+.earning-method-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.em-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+}
+.em-card-content i {
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+/* Hover states */
+.earning-method-card:hover .em-card-content {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    transform: translateY(-2px);
+}
+/* Selected states with matching category color */
+.earning-method-card input[type="radio"]:checked + .em-card-content.text-primary {
+    background: rgba(79, 70, 229, 0.08) !important;
+    border-color: #4f46e5 !important;
+    color: #4f46e5 !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+.earning-method-card input[type="radio"]:checked + .em-card-content.text-success {
+    background: rgba(34, 197, 94, 0.08) !important;
+    border-color: #22c55e !important;
+    color: #22c55e !important;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+}
+.earning-method-card input[type="radio"]:checked + .em-card-content.text-warning {
+    background: rgba(245, 158, 11, 0.08) !important;
+    border-color: #f59e0b !important;
+    color: #f59e0b !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+}
+.earning-method-card input[type="radio"]:checked + .em-card-content.text-info {
+    background: rgba(6, 182, 212, 0.08) !important;
+    border-color: #06b6d4 !important;
+    color: #06b6d4 !important;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+}
+/* Disabled styling */
+.earning-method-card input[type="radio"]:disabled + .em-card-content {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #94a3b8 !important;
+}
+
+/* Compact receipt area */
+#dropArea {
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+}
+#dropArea i {
+    font-size: 2rem !important;
+    margin-bottom: 6px !important;
+}
+
+/* Input fields customization */
+.e_contract_list_modal_body .form-control {
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+.e_contract_list_modal_body .form-control:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Keep button colors unchanged when disabled */
+.earning_dashboard_btn_primary:disabled {
+    background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%) !important;
+    color: white !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+}
+.earning_dashboard_btn_outline {
+    background: transparent !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #475569 !important;
+}
+.earning_dashboard_btn_outline:hover {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+.earning_dashboard_btn_outline:disabled {
+    background: transparent !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #475569 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+}

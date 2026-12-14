@@ -1,0 +1,41 @@
+/* CKEditor Custom Styling for Premium Look */
+.ck-editor {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid #a78bfa !important;
+    transition: all 0.3s ease !important;
+}
+
+.ck-editor__top {
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.ck.ck-toolbar {
+    background: #f8fafc !important;
+    border: none !important;
+    padding: 0.5rem !important;
+}
+
+.ck.ck-content {
+    border: none !important;
+    min-height: 400px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.95rem !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    padding: 1.5rem 2rem !important;
+    background: #ffffff !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Focus styles */
+.ck-editor:focus-within {
+    border-color: #a78bfa !important; /* light purple border */
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15), 0 8px 25px rgba(139, 92, 246, 0.08) !important;
+}
+
+.ck.ck-editor__editable_inline:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}

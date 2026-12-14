@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Student Details Page Stylesheet
+   Location: public/assets/panelFiles/student-detail.css
+   ========================================================================== */
+
+/* Outer wrapper */
+.student-detail-container {
+    padding-bottom: 25px;
+}
+
+/* --------------------------------------------------------------------------
+   Profile Hero Card Enhancements
+   -------------------------------------------------------------------------- */
+.profile-hero-card {
+    background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%) !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 1.75rem 2rem !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-hero-shape-1 {
+    top: -50px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.22) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.profile-hero-shape-2 {
+    bottom: -60px;
+    left: 25%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   Avatar & Rotating Ring (Exact 100x100 Alignment)
+   -------------------------------------------------------------------------- */
+.profile-avatar-wrap {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edu-avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px dashed #818cf8;
+    animation: rotateRing 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.profile-avatar-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.student-initials-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.45);
+    letter-spacing: 1px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    z-index: 2;
+}
+
+.std-avatar-status-dot {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    background: #10b981;
+    border: 3px solid #0b0f19;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Typography & Metadata Elements
+   -------------------------------------------------------------------------- */
+.std-hero-title {
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    line-height: 1.25;
+}
+
+.std-hero-id-badge {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    padding: 3px 12px !important;
+    border-radius: 20px !important;
+    background: rgba(99, 102, 241, 0.25) !important;
+    border: 1px solid rgba(129, 140, 248, 0.45) !important;
+    color: #e0e7ff !important;
+}
+
+.std-hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+
+.std-hero-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.std-hero-meta-item i {
+    font-size: 0.95rem;
+}
+
+.std-hero-meta-item .meta-icon-mail {
+    color: #818cf8;
+}
+
+.std-hero-meta-item .meta-icon-phone {
+    color: #34d399;
+}
+
+.std-hero-meta-item .meta-icon-loc {
+    color: #fbbf24;
+}
+
+.std-hero-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.std-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    padding: 5px 12px !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.std-hero-pill.pill-status {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    color: #34d399 !important;
+}
+
+.std-hero-pill.pill-type {
+    background: rgba(56, 189, 248, 0.15) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    color: #38bdf8 !important;
+}
+
+.std-hero-pill.pill-source {
+    background: rgba(168, 85, 247, 0.15) !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    color: #c084fc !important;
+}
+
+.std-hero-pill.pill-date {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #e2e8f0 !important;
+}
+
+.std-btn-back {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    padding: 9px 18px !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(8px);
+    text-decoration: none !important;
+}
+
+.std-btn-back:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   KPI Metric Stat Cards (Modern Top Summary Bar)
+   -------------------------------------------------------------------------- */
+.std-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    height: 100%;
+}
+
+.std-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+.std-stat-icon-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+/* Icon Wrap Themes */
+.std-stat-icon-wrap.theme-courses {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.std-stat-icon-wrap.theme-educators {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.std-stat-icon-wrap.theme-revenue {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.std-stat-icon-wrap.theme-orders {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.std-stat-icon-wrap.theme-subs {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.std-stat-icon-wrap.theme-success {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.std-stat-icon-wrap.theme-danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.std-stat-icon-wrap.theme-warning {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.std-stat-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.std-stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.std-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.std-stat-subtext {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Card Header Gradient Icon Wrappers
+   -------------------------------------------------------------------------- */
+.bg-grad-personal {
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important;
+    color: #4f46e5 !important;
+}
+
+.bg-grad-parent {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd) !important;
+    color: #0284c7 !important;
+}
+
+.bg-grad-academic {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+    color: #16a34a !important;
+}
+
+.bg-grad-credentials {
+    background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+    color: #d97706 !important;
+}
+
+.bg-grad-notes {
+    background: linear-gradient(135deg, #fae8ff, #f5d0fe) !important;
+    color: #a855f7 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Utilities (Copy & Eye buttons)
+   -------------------------------------------------------------------------- */
+.btn-copy-mini {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-copy-mini:hover {
+    color: #4f46e5;
+    background: #eef2ff;
+}
+
+.btn-copy-mini:active {
+    transform: scale(0.95);
+}
+
+/* Copy notification toast animation */
+.copy-tooltip-active {
+    color: #10b981 !important;
+}
+
+/* Monospace OTP badge */
+.std-otp-badge {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Table & List Views
+   -------------------------------------------------------------------------- */
+.std-table-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f1f5f9;
+}
+
+.std-table-thumb {
+    width: 48px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f1f5f9;
+}
+
+.std-table-badge {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Empty States
+   -------------------------------------------------------------------------- */
+.std-empty-box {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fafaf9;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    margin: 15px 0;
+}
+
+.std-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.std-empty-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.std-empty-sub {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin: 0;
+}
